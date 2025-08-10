@@ -31,3 +31,5 @@ document.addEventListener('keydown', function (e) {
     closeModal();
   }
 });
+
+// ---------------------------------------------------- How the DOM really works
