@@ -34,7 +34,7 @@ document.addEventListener('keydown', function (e) {
 
 // ---------------------------------------------------- How the DOM really works
 // ---------------------------------------------------- 198. Selecting, creating and deleting elements
-
+/*
 // selecting elements:
 console.log(document.documentElement);
 console.log(document.head);
@@ -100,9 +100,9 @@ document.querySelector('.btn--close-cookies').addEventListener('click', function
   message.parentElement.removeChild(message);
 })
 
-
+*/
 // ---------------------------------------------------- 199. Styles attributes and classes:
-
+/*
 // Styles:
 
 message.style.backgroundColor = '#37373d';
@@ -195,5 +195,43 @@ logo.classList.contains('c', 'j')
 // writing
 // don't use: cuz it over writes the existing classes;
 logo.className = 'jonas'
+*/
+//--------------------------------------------------------------------200-implementing smooth scrolling
 
-//--------------------------------------------------------------------
+const btnScrollTo = document.querySelector('.btn--scroll-to');
+const section1 = document.querySelector('#section--1');
+
+btnScrollTo.addEventListener('click', function(e){
+  const s1coords = section1.getBoundingClientRect();
+  console.log('s1coords', s1coords);
+  console.log(e.target.getBoundingClientRect());
+  //e.target shows the coordinates of the thing that we have attached the event to. In this case is the btn (learn more button)
+  // getBoundingClientRect is relative to position of the element on the visible view port.
+
+  console.log('current scroll position (x/y)', window.scrollX, window.scrollY);
+  // x is The number of pixels the document has been scrolled horizontally from the very left edge.
+  // y is The number of pixels the document has been scrolled vertically from the very top edge.
+  // Browser starts at (0,0) when the page first loads and you’re at the top-left corner. Every time you scroll:
+  // Moving right increases pageXOffset.
+  // Moving down increases pageYOffset.
+
+  console.log('height/width viewport',
+    document.documentElement.clientHeight,
+    document.documentElement.clientWidth
+  );
+
+  //scrolling
+  window.scrollTo(s1coords.left + window.scrollX, s1coords.top + window.scrollY);
+
+  // So to implement smooth scrolling like this, we need to specify an object with the left top and behavior properties.
+  // window.scrollTo({
+  //   left: s1coords.left + window.scrollX,
+  //   top: s1coords.top + window.scrollY,
+  //   behavior: 'smooth'
+  // });
+
+
+
+  // Modern way of doing scrolling. we need to pass an object as before (like the old way).
+  section1.scrollIntoView({behavior: 'smooth'})
+});
