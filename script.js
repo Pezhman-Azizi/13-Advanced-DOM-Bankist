@@ -252,4 +252,14 @@ setTimeout(() => {
   h1.removeEventListener('mouseenter', alertH1)
 }, 3000);
 
+// ----------------------------------------------------------------202. Event Propagation: Bubbling and Capturing
+// Summary
+// When the browser loads an HTML (and CSS) file, it parses the HTML and creates the DOM — a live, tree-structured object model of the page stored in memory. Each element becomes a node in this tree, and these nodes are full JavaScript objects with:
 
+// Properties describing the element (e.g., id, className, textContent).
+
+// Methods to manipulate it (e.g., .append(), .remove()).
+
+// Event capabilities so the element can respond to user actions and browser changes (e.g., clicks, input, scroll).
+
+// Because the DOM is live, any changes made via JavaScript are instantly reflected in the rendered page.
