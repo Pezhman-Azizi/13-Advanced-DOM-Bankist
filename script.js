@@ -9,7 +9,6 @@ const btnCloseModal = document.querySelector('.btn--close-modal');
 const btnsOpenModal = document.querySelectorAll('.btn--show-modal');
 
 const openModal = function (e) {
-  e.preventDefault();
   modal.classList.remove('hidden');
   overlay.classList.remove('hidden');
 };
@@ -238,7 +237,7 @@ btnScrollTo.addEventListener('click', function(e){
 
 
 //--------------------------------------------------------------------201-types-of-events-and-event-handlers
-
+/*
 const h1 = document.querySelector('h1')
 
 const alertH1 = function(e){
@@ -251,7 +250,7 @@ h1.addEventListener('mouseenter', alertH1)
 setTimeout(() => {
   h1.removeEventListener('mouseenter', alertH1)
 }, 3000);
-
+*/
 // ----------------------------------------------------------------202. Event Propagation: Bubbling and Capturing
 // Summary
 // When the browser loads an HTML (and CSS) file, it parses the HTML and creates the DOM — a live, tree-structured object model of the page stored in memory. Each element becomes a node in this tree, and these nodes are full JavaScript objects with:
@@ -263,3 +262,29 @@ setTimeout(() => {
 // Event capabilities so the element can respond to user actions and browser changes (e.g., clicks, input, scroll).
 
 // Because the DOM is live, any changes made via JavaScript are instantly reflected in the rendered page.
+
+
+// ----------------------------------------------------------------203. Event Propagation in practice
+
+// rgb(255, 255, 255)
+const randomInt = (min, max) => Math.floor(Math.random() * (max-min +1) + min)
+const randomColor = () => `rgb(${randomInt(0, 255)}, ${randomInt(0, 255)}, ${randomInt(0, 255)})`
+console.log(randomColor(0, 255));
+
+document.querySelector('.nav__link').addEventListener('click', function(e){
+  console.log('LINK');
+  this.style.backgroundColor = randomColor();
+  console.log(this);
+});
+
+document.querySelector('.nav__links').addEventListener('click', function(e){
+  console.log('LINK');
+  this.style.backgroundColor = randomColor();
+  console.log(this);
+});
+
+document.querySelector('.nav').addEventListener('click', function(e){
+  console.log('LINK');
+  this.style.backgroundColor = randomColor();
+  console.log(this);
+});
